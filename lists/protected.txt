@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────────────────────────
+#  protected.txt — Paquetes y patrones que NUNCA se deshabilitan
+# ─────────────────────────────────────────────────────────────
+#  Válido para cualquier marca. Si un paquete coincide con un PATTERN de esta
+#  lista, el agente debe excluirlo aunque aparezca en otra lista o el usuario
+#  lo pida sin entender el riesgo (en ese caso, explicar y pedir confirmación
+#  explícita escrita).
+#
+#  Patrones (expresión regular, sin distinguir mayúsculas):
+# ─────────────────────────────────────────────────────────────
+
+# Núcleo de Android
+^android$
+^com\.android\.(systemui|settings|tv\.settings|shell|phone|server.*|providers\..*|externalstorage|packageinstaller|permissioncontroller|networkstack.*|wifi.*|tethering|inputdevices|location.*|keychain|certinstaller|se|nfc|webview)$
+^com\.google\.android\.(gms|gsf|webview|packageinstaller|permissioncontroller|ext\.services|ext\.shared|modulemetadata|networkstack.*|tv\.remote\.service|leanback\.ime|inputmethod.*)$
+^com\.android\.vending$
+
+# Imagen, audio, HDMI, sintonizador, entradas
+hdmi
+cec
+tuner
+tvinput
+\.tv\.(input|tuner)
+dtv\.tvx
+picture|pqservice|\.pq\.
+panel|backlight|display
+audio|sound|dolby|dts
+mediaserver|media\.swcodec|codec
+
+# Control remoto, Bluetooth, voz
+bluetooth|\.bt\.|\.ble
+remote|rcu
+inputmethod|\.ime$|keyboard
+
+# Setup, actualizaciones, energía
+setup|setupwraith|provision
+update|ota|firmware
+factory
+power|standby

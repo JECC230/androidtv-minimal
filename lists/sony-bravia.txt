@@ -1,0 +1,56 @@
+# ─────────────────────────────────────────────────────────────
+#  sony-bravia.txt — Bloat y telemetría comunes en Sony Bravia (Android TV / Google TV)
+# ─────────────────────────────────────────────────────────────
+#
+#  ⚠ LISTA DE REFERENCIA, NO UN SCRIPT.
+#  Sony renombra paquetes entre generaciones (2016–2025) y regiones.
+#  Por eso esta lista combina:
+#    a) nombres de paquete vistos en Bravias reales  → VERIFICAR que existan
+#    b) PATRONES para descubrir el nombre exacto en TU modelo
+#
+#  El agente SIEMPRE debe confirmar cada paquete contra la TV real:
+#    adb shell pm list packages | grep -iE 'sony|samba|idd|demo|retail'
+#    adb shell pm list packages -f <paquete>    # origen (/system, /product, /vendor…)
+#  y pedir tu confirmación antes de deshabilitar nada.
+#
+#  Formato:  paquete   # GRUPO | RIESGO | nota
+# ─────────────────────────────────────────────────────────────
+
+# ── ADS / Telemetría ─────────────────────────────────────────
+tv.samba.ssm                                # ADS | bajo  | Samba TV / Samba Interactive TV (ACR: reconoce lo que ves)
+# PATTERN: samba                            → cualquier otro paquete de Samba TV
+# PATTERN: idd                              → Sony IDD (Information/Diagnostic Data): envío de datos de uso a Sony
+# PATTERN: sonyselect|select                → Sony Select (filas de apps promocionadas)
+# PATTERN: recommend|discover|promo         → recomendaciones/promociones de Sony
+# PATTERN: crashreport|logger|analytics     → reportes y analítica
+
+# ── DEMO / Modo tienda ───────────────────────────────────────
+com.sony.dtv.demosystemsupport              # DEMO | bajo | soporte del modo demo/tienda (verifica el nombre en tu modelo)
+# PATTERN: demo|retail|shop|store|kiosk     → modo demostración de tienda
+
+# ── OEM: apps de Sony opcionales ─────────────────────────────
+# Descúbrelas con:  adb shell pm list packages | grep -i 'com.sony'
+# Candidatas habituales (solo si no las usas; confirma su función antes):
+#   PATTERN: photo|album|share              → visor/compartir fotos de Sony
+#   PATTERN: help|manual|guide|tips         → ayuda/manual integrado
+#   PATTERN: bravia.*core|core|sonypictures → BRAVIA CORE / contenido promocional (deshabilitar = pierdes los créditos de películas)
+#   PATTERN: smarttv|tvsideview             → servicios de app compañera antigua
+
+# ── APPS de terceros preinstaladas ───────────────────────────
+# Revisa:  adb shell pm list packages -3   (y también -s, muchas vienen como sistema)
+# Suelen ser seguras de deshabilitar si no las usas: juegos de demo, tiendas de video
+# regionales, apps de música/noticias promocionadas. Netflix, YouTube, Prime Video, etc.
+# son decisión del usuario: pregunta una por una.
+
+# ─────────────────────────────────────────────────────────────
+#  🚫 NUNCA tocar en Sony Bravia (rompen imagen, audio, HDMI, entradas o control)
+# ─────────────────────────────────────────────────────────────
+#   PATTERN: tvinput|tuner|dtv.tvx|channel|broadcast|epg   → sintonizador, entradas, guía
+#   PATTERN: hdmi|cec|arc|bravia.sync                      → HDMI, CEC, eARC, BRAVIA Sync
+#   PATTERN: picture|pq|panel|display|backlight|hdr|dolby  → calidad de imagen / panel
+#   PATTERN: sound|audio|speaker|acoustic                  → audio / Acoustic Surface
+#   PATTERN: bt|bluetooth|rcu|remote|voice|mic             → control remoto, BT, micrófono
+#   PATTERN: settings|setup|update|ota|firmware|factory    → ajustes, setup, actualizaciones
+#   PATTERN: power|standby|timer|eco|sensor                → energía y sensores
+#   PATTERN: inputmethod|ime|keyboard                      → teclado
+#   Ante la duda: NO deshabilitar. Pregunta al usuario y deja el paquete como está.

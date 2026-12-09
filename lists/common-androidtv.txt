@@ -1,0 +1,56 @@
+# ─────────────────────────────────────────────────────────────
+#  common-androidtv.txt — Paquetes de Google comunes en Android TV / Google TV
+# ─────────────────────────────────────────────────────────────
+#
+#  ⚠ LISTA DE REFERENCIA, NO UN SCRIPT.
+#  El agente (o tú) SIEMPRE debe:
+#    1. Verificar que el paquete existe en TU TV:  adb shell pm list packages | grep <paquete>
+#    2. Ver su ruta/origen:                        adb shell pm list packages -f <paquete>
+#    3. Mostrarte la lista final y pedir confirmación antes de deshabilitar.
+#  Los nombres cambian entre versiones de firmware y fabricantes.
+#
+#  Formato:  paquete   # GRUPO | RIESGO | nota
+#    GRUPO:  ADS (anuncios/telemetría) · DEMO · OEM (bloat de fabricante) · APPS (apps opcionales)
+#    RIESGO: bajo   = seguro de deshabilitar en casi todas las TVs
+#            medio  = pierdes una función visible (lee la nota)
+#            launcher = SOLO después de instalar y verificar un launcher alternativo
+#
+#  Acción siempre reversible:  pm disable-user --user 0 <paquete>
+#  Revertir:                   pm enable --user 0 <paquete>   (o backups/<…>/restore.sh)
+# ─────────────────────────────────────────────────────────────
+
+# ── ADS: anuncios, recomendaciones y telemetría ──────────────
+com.google.android.tvrecommendations        # ADS | bajo  | filas de recomendaciones/«patrocinado» en el home stock
+com.google.android.leanbacklauncher.recommendations  # ADS | bajo | recomendaciones del launcher Android TV antiguo
+com.google.android.feedback                 # ADS | bajo  | Market Feedback Agent (envío de reportes)
+
+# ── APPS: apps de Google opcionales ──────────────────────────
+com.google.android.play.games               # APPS | bajo  | Google Play Juegos
+com.google.android.videos                   # APPS | bajo  | Google TV / Play Películas (tienda de películas)
+com.google.android.youtube.tvmusic          # APPS | bajo  | YouTube Music para TV
+com.google.android.apps.tv.dreamx           # APPS | medio | Modo ambiente de Google TV (salvapantallas con fotos/anuncios)
+com.google.android.backdrop                 # APPS | medio | Salvapantallas «Backdrop» de Android TV
+com.google.android.katniss                  # APPS | medio | App de Google / Asistente de voz. Deshabilitar = SIN búsqueda por voz
+com.google.android.speech.pumpkin           # APPS | medio | Reconocimiento de voz offline del Asistente
+com.google.android.apps.mediashell          # APPS | medio | Chromecast integrado. Deshabilitar = no podrás transmitir desde el celular
+
+# ── LAUNCHER stock (solo tras verificar AT4K/Projectivy) ─────
+com.google.android.apps.tv.launcherx        # APPS | launcher | Home de Google TV
+com.google.android.tvlauncher               # APPS | launcher | Home de Android TV (8.0+)
+com.google.android.leanbacklauncher         # APPS | launcher | Home de Android TV antiguo (≤ 7.x)
+
+# ── Patrones para buscar en TU TV (no son paquetes) ──────────
+# Usa:  adb shell pm list packages | grep -iE '<patrón>'
+#   PATTERN: recommend|sponsor|promo|ads|adservice|advert
+#   PATTERN: feedback|crash|bugreport|analytics|telemetry|logger|usage
+#   PATTERN: demo|retail|store|kiosk
+#   PATTERN: acr|samba|alphonso|inscape        (reconocimiento automático de contenido / «qué estás viendo»)
+#
+# ── NUNCA deshabilitar (ver también lists/protected.txt) ─────
+#   com.google.android.gms          Google Play Services
+#   com.google.android.gsf          Google Services Framework
+#   com.android.vending             Play Store (lo necesitas para Projectivy y actualizaciones)
+#   com.google.android.tungsten.setupwraith / *setup*   asistente de configuración
+#   com.google.android.tv.remote.service   control remoto desde el celular / algunos controles BT
+#   com.google.android.leanback.ime / *inputmethod*     teclado en pantalla
+#   com.google.android.webview / com.android.webview    WebView

@@ -1,0 +1,56 @@
+# ─────────────────────────────────────────────────────────────
+#  Nunca subir datos de tu TV ni artefactos locales
+# ─────────────────────────────────────────────────────────────
+
+# Respaldos generados por scripts/backup.sh (contienen datos de TU TV)
+backups/*
+!backups/.gitkeep
+
+# APKs descargados (AT4K, Projectivy, etc.)
+downloads/
+*.apk
+*.apks
+*.xapk
+*.apkm
+
+# Logs y salidas de ADB
+*.log
+logcat*.txt
+bugreport*.zip
+bugreport*.txt
+dumpsys*.txt
+
+# Variables de entorno / IPs locales
+.env
+.env.*
+!.env.example
+*.local
+
+# Llaves de ADB (nunca deben salir de tu equipo)
+adbkey
+adbkey.pub
+*.pem
+*.key
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Sistema operativo
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editores y temporales
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
+*.bak
+*.orig
+tmp/
+temp/
